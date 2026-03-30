@@ -1,0 +1,38 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  # All sensitive values (DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET,
+  # CORS_ALLOWED_ORIGINS, FILE_STORAGE_PATH) must be provided as
+  # environment variables in production. No defaults are permitted.
+
+app:
+  cache:
+    menus:
+      max-size: 100
+      ttl-seconds: 600
+    code-master:
+      max-size: 500
+      ttl-seconds: 1800
+    permissions:
+      max-size: 50
+      ttl-seconds: 600
+
+  # Cookie settings for the refresh token
+  # secure: true — HTTPS only in production
+  # same-site: Lax — use Lax for cross-subdomain deployments (app.x.com → api.x.com)
+  #                   change to Strict if frontend and backend share the same domain
+  cookie:
+    secure: true
+    same-site: Lax
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false

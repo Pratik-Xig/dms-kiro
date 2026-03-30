@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dms_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-key-must-be-at-least-32-chars-long}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5136}
+  file-storage:
+    base-path: ${FILE_STORAGE_PATH:./uploads}
+  cache:
+    menus:
+      max-size: 50
+      ttl-seconds: 120
+    code-master:
+      max-size: 200
+      ttl-seconds: 300
+    permissions:
+      max-size: 20
+      ttl-seconds: 120
+
+  # Cookie settings for the refresh token
+  # secure: false — allows plain HTTP on localhost during development
+  # same-site: Strict — localhost:5136 → localhost:8085 is same-site (same eTLD+1)
+  cookie:
+    secure: false
+    same-site: Strict
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  api-docs:
+    enabled: true

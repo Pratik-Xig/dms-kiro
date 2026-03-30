@@ -1,0 +1,22 @@
+# Do Not Do Rules
+
+- do not expose entity models directly in API responses
+- do not put heavy business logic in controllers
+- do not hardcode roles/status strings everywhere
+- do not mix unrelated concerns in one class/component
+- do not skip validation
+- do not trust frontend-only access control
+- do not let dealers access other dealer data
+- do not generate random unstructured folder layouts
+- do not build only CRUD without workflow understanding
+- do not ignore pagination/sorting/filtering for large lists
+- do not create flashy UI that harms usability
+- do not log passwords or secrets
+- do not create giant frontend pages without component splitting
+- do not use inconsistent API response shapes
+- do not skip audit logging for sensitive actions
+- do not hardcode dashboard data, analytics, chart values, or table business data
+- do not compute fake metrics in frontend
+- do not tightly couple modules in a way that blocks future extension
+- do not create god services or god components
+- do not design features in a way that makes adding new roles/modules difficult
